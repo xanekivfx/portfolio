@@ -1,0 +1,23 @@
+# Render Blueprint: Render > New > Blueprint, then pick this repository.
+# The database lives on Neon (free); paste its connection string when Render asks for DATABASE_URL.
+services:
+  - type: web
+    name: portfolio
+    runtime: node
+    plan: free            # change to "starter" ($7/mo) so the site never sleeps
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
